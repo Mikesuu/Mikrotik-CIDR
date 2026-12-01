@@ -56,7 +56,6 @@
 :do { add list="China_Unicom6" address=2401:7660::/48 } on-error={}
 :do { add list="China_Unicom6" address=2401:7700::/32 } on-error={}
 :do { add list="China_Unicom6" address=2401:a140:1::/48 } on-error={}
-:do { add list="China_Unicom6" address=2401:b180:3003::/48 } on-error={}
 :do { add list="China_Unicom6" address=2401:b180:8002::/48 } on-error={}
 :do { add list="China_Unicom6" address=2401:b400::/45 } on-error={}
 :do { add list="China_Unicom6" address=2401:b400:14::/48 } on-error={}
@@ -124,6 +123,7 @@
 :do { add list="China_Unicom6" address=2407:6c40:1600::/40 } on-error={}
 :do { add list="China_Unicom6" address=2407:c080:304::/48 } on-error={}
 :do { add list="China_Unicom6" address=2407:c080:1800::/37 } on-error={}
+:do { add list="China_Unicom6" address=2407:d9c0::/32 } on-error={}
 :do { add list="China_Unicom6" address=2408:8000::/48 } on-error={}
 :do { add list="China_Unicom6" address=2408:8000:2::/47 } on-error={}
 :do { add list="China_Unicom6" address=2408:8000:1000::/36 } on-error={}
