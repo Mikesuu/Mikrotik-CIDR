@@ -76,6 +76,7 @@
 :do { add list="CERNET6" address=2403:a200:9999::/48 } on-error={}
 :do { add list="CERNET6" address=2403:ac00::/32 } on-error={}
 :do { add list="CERNET6" address=2403:d400::/32 } on-error={}
+:do { add list="CERNET6" address=2404:f4c0:f000::/44 } on-error={}
 :do { add list="CERNET6" address=2405:d900::/32 } on-error={}
 :do { add list="CERNET6" address=2406:280::/32 } on-error={}
 :do { add list="CERNET6" address=2406:3340::/32 } on-error={}
