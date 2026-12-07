@@ -99,6 +99,7 @@
 :do { add list="China_Unicom6" address=2403:a200:a2ff::/48 } on-error={}
 :do { add list="China_Unicom6" address=2403:a200:a3ff::/48 } on-error={}
 :do { add list="China_Unicom6" address=2403:e7c0:3::/48 } on-error={}
+:do { add list="China_Unicom6" address=2404:4540::/48 } on-error={}
 :do { add list="China_Unicom6" address=2404:4dc0::/32 } on-error={}
 :do { add list="China_Unicom6" address=2404:6500:dcb3::/48 } on-error={}
 :do { add list="China_Unicom6" address=2404:7600:101::/48 } on-error={}

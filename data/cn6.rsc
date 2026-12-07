@@ -314,6 +314,7 @@
 :do { add list="CN6" address=2404:bc0:4f00::/43 } on-error={}
 :do { add list="CN6" address=2404:1c80::/32 } on-error={}
 :do { add list="CN6" address=2404:3700::/48 } on-error={}
+:do { add list="CN6" address=2404:4540::/48 } on-error={}
 :do { add list="CN6" address=2404:4dc0::/32 } on-error={}
 :do { add list="CN6" address=2404:6380::/48 } on-error={}
 :do { add list="CN6" address=2404:6380:1000::/48 } on-error={}
