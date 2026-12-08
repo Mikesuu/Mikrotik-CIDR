@@ -83,8 +83,7 @@
 :do { add list="China_Unicom" address=43.229.186.0/23 } on-error={}
 :do { add list="China_Unicom" address=43.231.41.0/24 } on-error={}
 :do { add list="China_Unicom" address=43.231.46.0/23 } on-error={}
-:do { add list="China_Unicom" address=43.231.96.0/23 } on-error={}
-:do { add list="China_Unicom" address=43.231.98.0/24 } on-error={}
+:do { add list="China_Unicom" address=43.231.96.0/24 } on-error={}
 :do { add list="China_Unicom" address=43.231.103.0/24 } on-error={}
 :do { add list="China_Unicom" address=43.231.144.0/20 } on-error={}
 :do { add list="China_Unicom" address=43.231.160.0/21 } on-error={}
@@ -927,10 +926,7 @@
 :do { add list="China_Unicom" address=120.133.72.0/22 } on-error={}
 :do { add list="China_Unicom" address=120.133.77.0/24 } on-error={}
 :do { add list="China_Unicom" address=120.133.78.0/24 } on-error={}
-:do { add list="China_Unicom" address=120.133.81.0/24 } on-error={}
-:do { add list="China_Unicom" address=120.133.82.0/23 } on-error={}
-:do { add list="China_Unicom" address=120.133.84.0/22 } on-error={}
-:do { add list="China_Unicom" address=120.133.88.0/21 } on-error={}
+:do { add list="China_Unicom" address=120.133.80.0/20 } on-error={}
 :do { add list="China_Unicom" address=120.133.128.0/20 } on-error={}
 :do { add list="China_Unicom" address=120.133.146.0/23 } on-error={}
 :do { add list="China_Unicom" address=120.133.216.0/21 } on-error={}
