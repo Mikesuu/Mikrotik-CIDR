@@ -1,11 +1,11 @@
 /ipv6 firewall address-list remove [find where list="China_Telecom6"]
 /ipv6 firewall address-list
 :do { add list="China_Telecom6" address=2001:c68::/32 } on-error={}
+:do { add list="China_Telecom6" address=2001:dc7:cd00::/46 } on-error={}
 :do { add list="China_Telecom6" address=2001:dc7:cd1a::/48 } on-error={}
 :do { add list="China_Telecom6" address=2001:dd8:1::/48 } on-error={}
 :do { add list="China_Telecom6" address=2001:4510:400::/40 } on-error={}
 :do { add list="China_Telecom6" address=2400:5280:f803::/48 } on-error={}
-:do { add list="China_Telecom6" address=2400:5a00::/32 } on-error={}
 :do { add list="China_Telecom6" address=2400:6600:1::/48 } on-error={}
 :do { add list="China_Telecom6" address=2400:6600:2::/47 } on-error={}
 :do { add list="China_Telecom6" address=2400:6600:4::/46 } on-error={}
