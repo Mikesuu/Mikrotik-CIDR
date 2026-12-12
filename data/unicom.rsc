@@ -1243,7 +1243,6 @@
 :do { add list="China_Unicom" address=175.16.0.0/13 } on-error={}
 :do { add list="China_Unicom" address=175.42.0.0/15 } on-error={}
 :do { add list="China_Unicom" address=175.44.0.0/16 } on-error={}
-:do { add list="China_Unicom" address=175.45.177.0/24 } on-error={}
 :do { add list="China_Unicom" address=175.45.179.0/24 } on-error={}
 :do { add list="China_Unicom" address=175.46.0.0/15 } on-error={}
 :do { add list="China_Unicom" address=175.102.16.0/20 } on-error={}

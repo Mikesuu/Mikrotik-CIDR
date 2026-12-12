@@ -453,6 +453,7 @@
 :do { add list="CN6" address=2408:4008::/29 } on-error={}
 :do { add list="CN6" address=2408:4010::/30 } on-error={}
 :do { add list="CN6" address=2408:4014::/31 } on-error={}
+:do { add list="CN6" address=2408:4016:1::/48 } on-error={}
 :do { add list="CN6" address=2408:4016:2::/47 } on-error={}
 :do { add list="CN6" address=2408:4016:4::/46 } on-error={}
 :do { add list="CN6" address=2408:4016:8::/45 } on-error={}
@@ -1340,6 +1341,7 @@
 :do { add list="CN6" address=240d:c010:202::/48 } on-error={}
 :do { add list="CN6" address=240d:c010:208::/47 } on-error={}
 :do { add list="CN6" address=240d:c010:20f::/48 } on-error={}
+:do { add list="CN6" address=240d:c010:210::/48 } on-error={}
 :do { add list="CN6" address=240d:c040::/43 } on-error={}
 :do { add list="CN6" address=240e::/21 } on-error={}
 :do { add list="CN6" address=240e:800::/24 } on-error={}

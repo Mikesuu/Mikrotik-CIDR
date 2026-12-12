@@ -70,7 +70,6 @@
 :do { add list="China_Mobile" address=43.248.2.0/23 } on-error={}
 :do { add list="China_Mobile" address=43.248.98.0/24 } on-error={}
 :do { add list="China_Mobile" address=43.248.101.0/24 } on-error={}
-:do { add list="China_Mobile" address=43.248.117.0/24 } on-error={}
 :do { add list="China_Mobile" address=43.248.130.0/24 } on-error={}
 :do { add list="China_Mobile" address=43.248.132.0/24 } on-error={}
 :do { add list="China_Mobile" address=43.248.136.0/23 } on-error={}

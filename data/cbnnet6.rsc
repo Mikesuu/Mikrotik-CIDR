@@ -4,7 +4,6 @@
 :do { add list="CBNNET6" address=2400:7100::/32 } on-error={}
 :do { add list="CBNNET6" address=2400:ee00::/32 } on-error={}
 :do { add list="CBNNET6" address=2401:800::/32 } on-error={}
-:do { add list="CBNNET6" address=2401:1200::/48 } on-error={}
 :do { add list="CBNNET6" address=2401:3880::/32 } on-error={}
 :do { add list="CBNNET6" address=2401:3980::/32 } on-error={}
 :do { add list="CBNNET6" address=2401:3a80::/32 } on-error={}
