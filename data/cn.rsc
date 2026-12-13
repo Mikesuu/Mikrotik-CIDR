@@ -127,6 +127,7 @@
 :do { add list="CN" address=36.255.116.0/22 } on-error={}
 :do { add list="CN" address=36.255.128.0/22 } on-error={}
 :do { add list="CN" address=36.255.164.0/24 } on-error={}
+:do { add list="CN" address=37.237.31.0/24 } on-error={}
 :do { add list="CN" address=39.64.0.0/11 } on-error={}
 :do { add list="CN" address=39.96.0.0/13 } on-error={}
 :do { add list="CN" address=39.104.0.0/14 } on-error={}
