@@ -9,4 +9,3 @@
 :do { add list="CSTNET6" address=2401:8d00:12::/48 } on-error={}
 :do { add list="CSTNET6" address=2401:de00::/32 } on-error={}
 :do { add list="CSTNET6" address=2620:57:4004::/47 } on-error={}
-:do { add list="CSTNET6" address=2a0e:dbc0::/46 } on-error={}
