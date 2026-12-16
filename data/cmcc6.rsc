@@ -8,6 +8,7 @@
 :do { add list="China_Mobile6" address=2400:a860:2::/47 } on-error={}
 :do { add list="China_Mobile6" address=2400:a860:4::/46 } on-error={}
 :do { add list="China_Mobile6" address=2400:a860:8::/47 } on-error={}
+:do { add list="China_Mobile6" address=2400:a860:a::/48 } on-error={}
 :do { add list="China_Mobile6" address=2400:ae00:1981::/48 } on-error={}
 :do { add list="China_Mobile6" address=2400:ee00:ffec::/46 } on-error={}
 :do { add list="China_Mobile6" address=2400:ee00:fff0::/44 } on-error={}
