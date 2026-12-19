@@ -479,6 +479,7 @@
 :do { add list="China_Unicom" address=103.193.188.0/22 } on-error={}
 :do { add list="China_Unicom" address=103.193.192.0/22 } on-error={}
 :do { add list="China_Unicom" address=103.196.88.0/21 } on-error={}
+:do { add list="China_Unicom" address=103.198.60.0/23 } on-error={}
 :do { add list="China_Unicom" address=103.200.220.0/24 } on-error={}
 :do { add list="China_Unicom" address=103.200.222.0/23 } on-error={}
 :do { add list="China_Unicom" address=103.200.224.0/24 } on-error={}

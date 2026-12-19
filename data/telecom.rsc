@@ -2167,6 +2167,7 @@
 :do { add list="China_Telecom" address=203.215.232.0/23 } on-error={}
 :do { add list="China_Telecom" address=203.215.236.0/24 } on-error={}
 :do { add list="China_Telecom" address=203.223.21.0/24 } on-error={}
+:do { add list="China_Telecom" address=207.223.104.0/24 } on-error={}
 :do { add list="China_Telecom" address=210.2.0.0/24 } on-error={}
 :do { add list="China_Telecom" address=210.5.56.0/24 } on-error={}
 :do { add list="China_Telecom" address=210.5.58.0/23 } on-error={}
