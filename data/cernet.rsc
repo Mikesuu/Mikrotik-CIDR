@@ -62,6 +62,8 @@
 :do { add list="CERNET" address=202.38.140.0/23 } on-error={}
 :do { add list="CERNET" address=202.38.184.0/21 } on-error={}
 :do { add list="CERNET" address=202.38.192.0/18 } on-error={}
+:do { add list="CERNET" address=202.106.125.0/24 } on-error={}
+:do { add list="CERNET" address=202.106.126.0/24 } on-error={}
 :do { add list="CERNET" address=202.112.0.0/13 } on-error={}
 :do { add list="CERNET" address=202.120.0.0/15 } on-error={}
 :do { add list="CERNET" address=202.127.224.0/19 } on-error={}
