@@ -2,6 +2,7 @@
 /ipv6 firewall address-list
 :do { add list="China_Unicom6" address=2001:dc7:a::/47 } on-error={}
 :do { add list="China_Unicom6" address=2001:dc7:5d00::/40 } on-error={}
+:do { add list="China_Unicom6" address=2001:dc7:dd91::/48 } on-error={}
 :do { add list="China_Unicom6" address=2001:dc7:ffeb::/48 } on-error={}
 :do { add list="China_Unicom6" address=2001:dc7:ffec::/48 } on-error={}
 :do { add list="China_Unicom6" address=2001:4510:1480::/41 } on-error={}

@@ -152,6 +152,8 @@
 :do { add list="China_Unicom" address=43.255.84.0/22 } on-error={}
 :do { add list="China_Unicom" address=43.255.96.0/22 } on-error={}
 :do { add list="China_Unicom" address=43.255.200.0/22 } on-error={}
+:do { add list="China_Unicom" address=43.255.229.0/24 } on-error={}
+:do { add list="China_Unicom" address=43.255.230.0/23 } on-error={}
 :do { add list="China_Unicom" address=45.113.203.0/24 } on-error={}
 :do { add list="China_Unicom" address=45.113.206.0/24 } on-error={}
 :do { add list="China_Unicom" address=45.115.164.0/22 } on-error={}
@@ -537,6 +539,7 @@
 :do { add list="China_Unicom" address=103.238.188.0/22 } on-error={}
 :do { add list="China_Unicom" address=103.239.68.0/22 } on-error={}
 :do { add list="China_Unicom" address=103.239.192.0/22 } on-error={}
+:do { add list="China_Unicom" address=103.239.204.0/23 } on-error={}
 :do { add list="China_Unicom" address=103.240.36.0/22 } on-error={}
 :do { add list="China_Unicom" address=103.240.84.0/22 } on-error={}
 :do { add list="China_Unicom" address=103.240.124.0/22 } on-error={}
@@ -1129,6 +1132,7 @@
 :do { add list="China_Unicom" address=125.215.52.0/23 } on-error={}
 :do { add list="China_Unicom" address=125.254.168.0/21 } on-error={}
 :do { add list="China_Unicom" address=128.107.24.0/23 } on-error={}
+:do { add list="China_Unicom" address=138.113.60.0/24 } on-error={}
 :do { add list="China_Unicom" address=138.252.72.0/23 } on-error={}
 :do { add list="China_Unicom" address=139.9.144.0/20 } on-error={}
 :do { add list="China_Unicom" address=139.9.224.0/20 } on-error={}
@@ -1243,7 +1247,6 @@
 :do { add list="China_Unicom" address=175.16.0.0/13 } on-error={}
 :do { add list="China_Unicom" address=175.42.0.0/15 } on-error={}
 :do { add list="China_Unicom" address=175.44.0.0/16 } on-error={}
-:do { add list="China_Unicom" address=175.45.177.0/24 } on-error={}
 :do { add list="China_Unicom" address=175.45.179.0/24 } on-error={}
 :do { add list="China_Unicom" address=175.46.0.0/15 } on-error={}
 :do { add list="China_Unicom" address=175.102.16.0/20 } on-error={}
