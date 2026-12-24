@@ -85,6 +85,7 @@
 :do { add list="China_Mobile" address=43.248.117.0/24 } on-error={}
 :do { add list="China_Mobile" address=43.248.130.0/24 } on-error={}
 :do { add list="China_Mobile" address=43.248.132.0/24 } on-error={}
+:do { add list="China_Mobile" address=43.248.134.0/23 } on-error={}
 :do { add list="China_Mobile" address=43.248.136.0/23 } on-error={}
 :do { add list="China_Mobile" address=43.248.138.0/24 } on-error={}
 :do { add list="China_Mobile" address=43.248.143.0/24 } on-error={}
@@ -616,7 +617,7 @@
 :do { add list="China_Mobile" address=122.144.240.0/24 } on-error={}
 :do { add list="China_Mobile" address=122.200.104.0/22 } on-error={}
 :do { add list="China_Mobile" address=122.200.120.0/22 } on-error={}
-:do { add list="China_Mobile" address=123.49.194.0/24 } on-error={}
+:do { add list="China_Mobile" address=123.49.194.0/23 } on-error={}
 :do { add list="China_Mobile" address=123.49.231.0/24 } on-error={}
 :do { add list="China_Mobile" address=123.49.245.0/24 } on-error={}
 :do { add list="China_Mobile" address=123.58.0.0/20 } on-error={}
