@@ -109,11 +109,7 @@
 :do { add list="CBNNET" address=180.77.0.0/16 } on-error={}
 :do { add list="CBNNET" address=180.78.0.0/15 } on-error={}
 :do { add list="CBNNET" address=180.200.252.0/22 } on-error={}
-:do { add list="CBNNET" address=182.51.114.0/23 } on-error={}
-:do { add list="CBNNET" address=182.51.116.0/23 } on-error={}
-:do { add list="CBNNET" address=182.51.118.0/24 } on-error={}
-:do { add list="CBNNET" address=182.51.122.0/23 } on-error={}
-:do { add list="CBNNET" address=182.51.124.0/24 } on-error={}
+:do { add list="CBNNET" address=182.51.0.0/16 } on-error={}
 :do { add list="CBNNET" address=182.80.0.0/14 } on-error={}
 :do { add list="CBNNET" address=202.41.152.0/21 } on-error={}
 :do { add list="CBNNET" address=202.143.100.0/22 } on-error={}
