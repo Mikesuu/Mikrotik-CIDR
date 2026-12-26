@@ -430,9 +430,4 @@ add list="China_Telecom6_tmp" address=2c0f:f7a8:8150::/48
 add list="China_Telecom6_tmp" address=2c0f:f7a8:815f::/48
 add list="China_Telecom6_tmp" address=2c0f:f7a8:8211::/48
 add list="China_Telecom6_tmp" address=2c0f:f7a8:9041::/48
-{
-:local actual [:len [/ipv6 firewall address-list find where list="China_Telecom6_tmp"]]
-:if ($actual != 429) do={ :error "China_Telecom6 count mismatch: expected 429 got $actual, old list kept" }
-/ipv6 firewall address-list remove [find where list="China_Telecom6"]
-/ipv6 firewall address-list set [find where list="China_Telecom6_tmp"] list="China_Telecom6"
-}
+{ :local actual [:len [/ipv6 firewall address-list find where list="China_Telecom6_tmp"]]; :if ($actual != 429) do={ :error "China_Telecom6 count mismatch: expected 429 got $actual, old list kept" }; /ipv6 firewall address-list remove [find where list="China_Telecom6"]; /ipv6 firewall address-list set [find where list="China_Telecom6_tmp"] list="China_Telecom6"; }

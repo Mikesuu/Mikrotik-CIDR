@@ -39,9 +39,4 @@ add list="CSTNET_tmp" address=223.0.30.0/24
 add list="CSTNET_tmp" address=223.0.41.0/24
 add list="CSTNET_tmp" address=223.0.126.0/24
 add list="CSTNET_tmp" address=223.192.0.0/15
-{
-:local actual [:len [/ip firewall address-list find where list="CSTNET_tmp"]]
-:if ($actual != 38) do={ :error "CSTNET count mismatch: expected 38 got $actual, old list kept" }
-/ip firewall address-list remove [find where list="CSTNET"]
-/ip firewall address-list set [find where list="CSTNET_tmp"] list="CSTNET"
-}
+{ :local actual [:len [/ip firewall address-list find where list="CSTNET_tmp"]]; :if ($actual != 38) do={ :error "CSTNET count mismatch: expected 38 got $actual, old list kept" }; /ip firewall address-list remove [find where list="CSTNET"]; /ip firewall address-list set [find where list="CSTNET_tmp"] list="CSTNET"; }

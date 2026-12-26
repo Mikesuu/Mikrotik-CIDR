@@ -1839,9 +1839,4 @@ add list="China_Unicom_tmp" address=223.203.100.0/24
 add list="China_Unicom_tmp" address=223.212.0.0/15
 add list="China_Unicom_tmp" address=223.223.180.0/22
 add list="China_Unicom_tmp" address=223.251.192.0/18
-{
-:local actual [:len [/ip firewall address-list find where list="China_Unicom_tmp"]]
-:if ($actual != 1838) do={ :error "China_Unicom count mismatch: expected 1838 got $actual, old list kept" }
-/ip firewall address-list remove [find where list="China_Unicom"]
-/ip firewall address-list set [find where list="China_Unicom_tmp"] list="China_Unicom"
-}
+{ :local actual [:len [/ip firewall address-list find where list="China_Unicom_tmp"]]; :if ($actual != 1838) do={ :error "China_Unicom count mismatch: expected 1838 got $actual, old list kept" }; /ip firewall address-list remove [find where list="China_Unicom"]; /ip firewall address-list set [find where list="China_Unicom_tmp"] list="China_Unicom"; }

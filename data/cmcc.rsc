@@ -1038,9 +1038,4 @@ add list="China_Mobile_tmp" address=223.161.208.0/20
 add list="China_Mobile_tmp" address=223.161.224.0/19
 add list="China_Mobile_tmp" address=223.223.176.0/22
 add list="China_Mobile_tmp" address=223.223.192.0/20
-{
-:local actual [:len [/ip firewall address-list find where list="China_Mobile_tmp"]]
-:if ($actual != 1037) do={ :error "China_Mobile count mismatch: expected 1037 got $actual, old list kept" }
-/ip firewall address-list remove [find where list="China_Mobile"]
-/ip firewall address-list set [find where list="China_Mobile_tmp"] list="China_Mobile"
-}
+{ :local actual [:len [/ip firewall address-list find where list="China_Mobile_tmp"]]; :if ($actual != 1037) do={ :error "China_Mobile count mismatch: expected 1037 got $actual, old list kept" }; /ip firewall address-list remove [find where list="China_Mobile"]; /ip firewall address-list set [find where list="China_Mobile_tmp"] list="China_Mobile"; }

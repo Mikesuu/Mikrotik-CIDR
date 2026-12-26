@@ -720,9 +720,4 @@ add list="China_Unicom6_tmp" address=240a:2001:1a00::/39
 add list="China_Unicom6_tmp" address=240a:2001:1c00::/38
 add list="China_Unicom6_tmp" address=240a:c0c0::/32
 add list="China_Unicom6_tmp" address=240c:409f:4::/46
-{
-:local actual [:len [/ipv6 firewall address-list find where list="China_Unicom6_tmp"]]
-:if ($actual != 719) do={ :error "China_Unicom6 count mismatch: expected 719 got $actual, old list kept" }
-/ipv6 firewall address-list remove [find where list="China_Unicom6"]
-/ipv6 firewall address-list set [find where list="China_Unicom6_tmp"] list="China_Unicom6"
-}
+{ :local actual [:len [/ipv6 firewall address-list find where list="China_Unicom6_tmp"]]; :if ($actual != 719) do={ :error "China_Unicom6 count mismatch: expected 719 got $actual, old list kept" }; /ipv6 firewall address-list remove [find where list="China_Unicom6"]; /ipv6 firewall address-list set [find where list="China_Unicom6_tmp"] list="China_Unicom6"; }

@@ -160,9 +160,4 @@ add list="China_Mobile6_tmp" address=240a:c100::/24
 add list="China_Mobile6_tmp" address=240a:c200::/23
 add list="China_Mobile6_tmp" address=240a:c400::/22
 add list="China_Mobile6_tmp" address=240a:c800::/21
-{
-:local actual [:len [/ipv6 firewall address-list find where list="China_Mobile6_tmp"]]
-:if ($actual != 159) do={ :error "China_Mobile6 count mismatch: expected 159 got $actual, old list kept" }
-/ipv6 firewall address-list remove [find where list="China_Mobile6"]
-/ipv6 firewall address-list set [find where list="China_Mobile6_tmp"] list="China_Mobile6"
-}
+{ :local actual [:len [/ipv6 firewall address-list find where list="China_Mobile6_tmp"]]; :if ($actual != 159) do={ :error "China_Mobile6 count mismatch: expected 159 got $actual, old list kept" }; /ipv6 firewall address-list remove [find where list="China_Mobile6"]; /ipv6 firewall address-list set [find where list="China_Mobile6_tmp"] list="China_Mobile6"; }

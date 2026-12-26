@@ -142,9 +142,4 @@ add list="CERNET6_tmp" address=240c:c000::/20
 add list="CERNET6_tmp" address=240d:4000::/21
 add list="CERNET6_tmp" address=2a0e:aa06:49f::/48
 add list="CERNET6_tmp" address=2a0e:b107:740::/44
-{
-:local actual [:len [/ipv6 firewall address-list find where list="CERNET6_tmp"]]
-:if ($actual != 141) do={ :error "CERNET6 count mismatch: expected 141 got $actual, old list kept" }
-/ipv6 firewall address-list remove [find where list="CERNET6"]
-/ipv6 firewall address-list set [find where list="CERNET6_tmp"] list="CERNET6"
-}
+{ :local actual [:len [/ipv6 firewall address-list find where list="CERNET6_tmp"]]; :if ($actual != 141) do={ :error "CERNET6 count mismatch: expected 141 got $actual, old list kept" }; /ipv6 firewall address-list remove [find where list="CERNET6"]; /ipv6 firewall address-list set [find where list="CERNET6_tmp"] list="CERNET6"; }

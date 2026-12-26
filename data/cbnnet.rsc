@@ -150,9 +150,4 @@ add list="CBNNET_tmp" address=222.125.0.0/16
 add list="CBNNET_tmp" address=222.248.0.0/16
 add list="CBNNET_tmp" address=223.212.0.0/15
 add list="CBNNET_tmp" address=223.248.0.0/14
-{
-:local actual [:len [/ip firewall address-list find where list="CBNNET_tmp"]]
-:if ($actual != 149) do={ :error "CBNNET count mismatch: expected 149 got $actual, old list kept" }
-/ip firewall address-list remove [find where list="CBNNET"]
-/ip firewall address-list set [find where list="CBNNET_tmp"] list="CBNNET"
-}
+{ :local actual [:len [/ip firewall address-list find where list="CBNNET_tmp"]]; :if ($actual != 149) do={ :error "CBNNET count mismatch: expected 149 got $actual, old list kept" }; /ip firewall address-list remove [find where list="CBNNET"]; /ip firewall address-list set [find where list="CBNNET_tmp"] list="CBNNET"; }

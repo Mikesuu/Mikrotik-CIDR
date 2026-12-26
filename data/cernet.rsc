@@ -85,9 +85,4 @@ add list="CERNET_tmp" address=222.16.0.0/12
 add list="CERNET_tmp" address=222.192.0.0/12
 add list="CERNET_tmp" address=223.2.0.0/15
 add list="CERNET_tmp" address=223.128.0.0/15
-{
-:local actual [:len [/ip firewall address-list find where list="CERNET_tmp"]]
-:if ($actual != 84) do={ :error "CERNET count mismatch: expected 84 got $actual, old list kept" }
-/ip firewall address-list remove [find where list="CERNET"]
-/ip firewall address-list set [find where list="CERNET_tmp"] list="CERNET"
-}
+{ :local actual [:len [/ip firewall address-list find where list="CERNET_tmp"]]; :if ($actual != 84) do={ :error "CERNET count mismatch: expected 84 got $actual, old list kept" }; /ip firewall address-list remove [find where list="CERNET"]; /ip firewall address-list set [find where list="CERNET_tmp"] list="CERNET"; }
