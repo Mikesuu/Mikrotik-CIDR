@@ -35,7 +35,7 @@ jobs:
 
           GAOYIFAN="https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists"
           CHNROUTES2="https://raw.githubusercontent.com/misakaio/chnroutes2/master"
-          IPVERSE="https://raw.githubusercontent.com/ipverse/asn-ip/master/as"
+          IPVERSE="https://cdn.jsdelivr.net/gh/ipverse/asn-ip@master/as"
 
           download() {
             local url="$1"
