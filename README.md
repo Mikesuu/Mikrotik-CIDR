@@ -30,7 +30,7 @@ is interrupted, the old list stays intact.
 
 - [gaoyifan/china-operator-ip](https://github.com/gaoyifan/china-operator-ip)
 - [misakaio/chnroutes2](https://github.com/misakaio/chnroutes2)
-- [ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks) (extra CN ASNs and CBNNET)
+- [ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks) (CBNNET ASNs)
 
 Private, reserved, documentation and multicast ranges are filtered out;
 overlapping networks are collapsed. Generation fails instead of committing
