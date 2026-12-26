@@ -258,8 +258,8 @@ jobs:
             [ "$old_count" -gt 0 ] || continue
             diff=$((new_count - old_count))
             [ "$diff" -lt 0 ] && diff=$((-diff))
-            if [ "$diff" -gt 10 ] && [ $((diff * 10)) -gt $((old_count * 12)) ]; then
-              echo "ERROR: $base count changed too much: $old_count -> $new_count (>120% temporary)"
+            if [ "$diff" -gt 10 ] && [ $((diff * 10)) -gt $((old_count * 3)) ]; then
+              echo "ERROR: $base count changed too much: $old_count -> $new_count (>30%)"
               exit 1
             fi
             echo "$base: $old_count -> $new_count"
@@ -289,8 +289,8 @@ jobs:
                   continue
               ratio = new_cov / old_cov
               print(f"{base}: coverage ratio {ratio:.3f}")
-              if ratio > 4.5 or ratio < 0.25:
-                  print(f"ERROR: {base} coverage changed too much: ratio {ratio:.3f} (outside 0.25-4.5 temporary)")
+              if ratio > 1.3 or ratio < 0.7:
+                  print(f"ERROR: {base} coverage changed too much: ratio {ratio:.3f} (outside 0.7-1.3)")
                   sys.exit(1)
           PYEOF
 
