@@ -26,14 +26,13 @@ is interrupted, the old list stays intact.
 /tool fetch url="https://raw.githubusercontent.com/Mikesuu/Mikrotik-CIDR/main/data/cn.rsc" mode=https check-certificate=yes dst-path=cn.rsc
 /import file-name=cn.rsc
 ```
-
 ## Data sources
 
 - [gaoyifan/china-operator-ip](https://github.com/gaoyifan/china-operator-ip)
 - [misakaio/chnroutes2](https://github.com/misakaio/chnroutes2)
-- [ipverse/asn-ip](https://github.com/ipverse/asn-ip) (extra CN ASNs and CBNNET)
+- [ipverse/as-ip-blocks](https://github.com/ipverse/as-ip-blocks) (extra CN ASNs and CBNNET)
 
 Private, reserved, documentation and multicast ranges are filtered out;
 overlapping networks are collapsed. Generation fails instead of committing
-when a list is too small, changes by more than 20% versus the previous
+when a list is too small, changes by more than 30% versus the previous
 version, or too many optional source downloads fail.
