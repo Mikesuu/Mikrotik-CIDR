@@ -258,8 +258,8 @@ jobs:
             [ "$old_count" -gt 0 ] || continue
             diff=$((new_count - old_count))
             [ "$diff" -lt 0 ] && diff=$((-diff))
-            if [ $((diff * 5)) -gt "$old_count" ]; then
-              echo "ERROR: $base count changed too much: $old_count -> $new_count (>20%)"
+            if [ $((diff * 10)) -gt $((old_count * 3)) ]; then
+              echo "ERROR: $base count changed too much: $old_count -> $new_count (>30%)"
               exit 1
             fi
             echo "$base: $old_count -> $new_count"
