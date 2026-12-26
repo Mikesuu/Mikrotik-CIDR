@@ -18,14 +18,14 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 1
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
-          python-version: '3.10'
+          python-version: '3.13'
 
       - name: Generate IP Lists
         shell: bash
@@ -45,10 +45,17 @@ jobs:
             sleep 0.2
           }
 
+          SAFE_FAIL=0
+          SAFE_TOTAL=0
           download_safe() {
             local url="$1"
             local output="$2"
-            curl -fsSL --retry 3 --retry-delay 3 --connect-timeout 15 --max-time 25 -A "Mozilla/5.0" "$url" -o "$output" || true
+            SAFE_TOTAL=$((SAFE_TOTAL + 1))
+            if ! curl -fsSL --retry 3 --retry-delay 3 --connect-timeout 15 --max-time 25 -A "Mozilla/5.0" "$url" -o "$output"; then
+              echo "WARN: optional download failed: $url"
+              SAFE_FAIL=$((SAFE_FAIL + 1))
+              : > "$output"
+            fi
             [ -s "$output" ] || touch "$output"
             sleep 0.2
           }
@@ -110,13 +117,13 @@ jobs:
                                   net = ipaddress.ip_network(t, strict=False)
 
                                   if family == "ipv4":
-                                      if net.version != 4 or net.prefixlen == 32:
+                                      if net.version != 4:
                                           continue
                                       if any(net.overlaps(bad) for bad in forbidden_v4):
                                           continue
 
                                   elif family == "ipv6":
-                                      if net.version != 6 or net.prefixlen == 128:
+                                      if net.version != 6:
                                           continue
                                       if any(net.overlaps(bad) for bad in forbidden_v6):
                                           continue
@@ -151,18 +158,28 @@ jobs:
             local input="$2"
             local output="$3"
             local ipv6="$4"
+            local tmp_name="${list_name}_tmp"
+            local count=0
+            [ -f "$input" ] && count=$(wc -l < "$input")
 
             local base_cmd="/ip firewall address-list"
             [ "$ipv6" = "true" ] && base_cmd="/ipv6 firewall address-list"
 
             {
-              echo "$base_cmd remove [find where list=\"$list_name\"]"
+              echo "# $list_name entries: $count (atomic import via $tmp_name)"
+              echo "$base_cmd remove [find where list=\"$tmp_name\"]"
               echo "$base_cmd"
               if [ -f "$input" ]; then
                 while IFS= read -r cidr; do
-                  [ -n "$cidr" ] && echo ":do { add list=\"$list_name\" address=$cidr } on-error={}"
+                  [ -n "$cidr" ] && echo "add list=\"$tmp_name\" address=$cidr"
                 done < "$input"
               fi
+              echo "{"
+              echo ":local actual [:len [$base_cmd find where list=\"$tmp_name\"]]"
+              echo ":if (\$actual != $count) do={ :error \"$list_name count mismatch: expected $count got \$actual, old list kept\" }"
+              echo "$base_cmd remove [find where list=\"$list_name\"]"
+              echo "$base_cmd set [find where list=\"$tmp_name\"] list=\"$list_name\""
+              echo "}"
             } > "$output"
           }
 
@@ -189,7 +206,7 @@ jobs:
           ISPS6_KEYS=("China_Telecom6" "China_Unicom6" "China_Mobile6" "CERNET6" "CSTNET6")
           ISPS6_VALS=("chinanet6.txt" "unicom6.txt" "cmcc6.txt" "cernet6.txt" "cstnet6.txt")
           ISPS6_FILES=("telecom6" "unicom6" "cmcc6" "cernet6" "cstnet6")
-          ISPS6_MIN=(20 20 20 5 1)
+          ISPS6_MIN=(20 20 20 5 5)
 
           for i in "${!ISPS6_KEYS[@]}"; do
             list_name="${ISPS6_KEYS[$i]}"
@@ -225,6 +242,28 @@ jobs:
 
           export_rsc "CBNNET" WORKDIR/cbnnet.final TMP_DATA/cbnnet.rsc false
           export_rsc "CBNNET6" WORKDIR/cbnnet6.final TMP_DATA/cbnnet6.rsc true
+
+          echo "Optional downloads failed: $SAFE_FAIL / $SAFE_TOTAL"
+          if [ "$SAFE_TOTAL" -gt 0 ] && [ $((SAFE_FAIL * 4)) -gt "$SAFE_TOTAL" ]; then
+            echo "ERROR: too many optional downloads failed ($SAFE_FAIL/$SAFE_TOTAL)"
+            exit 1
+          fi
+
+          for new_file in TMP_DATA/*.rsc; do
+            base=$(basename "$new_file")
+            old_file="data/$base"
+            [ -f "$old_file" ] || continue
+            new_count=$(grep -c '^add ' "$new_file" || true)
+            old_count=$(grep -c 'add list=' "$old_file" || true)
+            [ "$old_count" -gt 0 ] || continue
+            diff=$((new_count - old_count))
+            [ "$diff" -lt 0 ] && diff=$((-diff))
+            if [ $((diff * 5)) -gt "$old_count" ]; then
+              echo "ERROR: $base count changed too much: $old_count -> $new_count (>20%)"
+              exit 1
+            fi
+            echo "$base: $old_count -> $new_count"
+          done
 
           rm -f data/*.rsc
           mv TMP_DATA/*.rsc data/
