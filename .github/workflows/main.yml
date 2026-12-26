@@ -68,10 +68,6 @@ jobs:
           download "$GAOYIFAN/china-rir.txt" WORKDIR/cn-gaoyifan.txt
           download "$GAOYIFAN/china-rir6.txt" WORKDIR/cn6-gaoyifan.txt
           download "$CHNROUTES2/chnroutes.txt" WORKDIR/cn-chnroutes2.txt
-          download_safe "$IPVERSE/139341/ipv4-aggregated.txt" WORKDIR/as139341.txt
-          download_safe "$IPVERSE/132203/ipv4-aggregated.txt" WORKDIR/as132203.txt
-          download_safe "$IPVERSE/139341/ipv6-aggregated.txt" WORKDIR/as139341-v6.txt
-          download_safe "$IPVERSE/132203/ipv6-aggregated.txt" WORKDIR/as132203-v6.txt
 
           cat << 'EOF' > process.py
           import sys, ipaddress, os
@@ -149,8 +145,8 @@ jobs:
               normalize(sys.argv[2], sys.argv[3], sys.argv[4])
           EOF
 
-          (cat WORKDIR/cn-gaoyifan.txt; echo; cat WORKDIR/cn-chnroutes2.txt; echo; cat WORKDIR/as139341.txt; echo; cat WORKDIR/as132203.txt) > WORKDIR/cn-combined.raw
-          (cat WORKDIR/cn6-gaoyifan.txt; echo; cat WORKDIR/as139341-v6.txt; echo; cat WORKDIR/as132203-v6.txt) > WORKDIR/cn6-combined.raw
+          (cat WORKDIR/cn-gaoyifan.txt; echo; cat WORKDIR/cn-chnroutes2.txt) > WORKDIR/cn-combined.raw
+          cat WORKDIR/cn6-gaoyifan.txt > WORKDIR/cn6-combined.raw
 
           python3 process.py norm WORKDIR/cn-combined.raw WORKDIR/cn-final.final ipv4
           python3 process.py norm WORKDIR/cn6-combined.raw WORKDIR/cn6-final.final ipv6
