@@ -1,4 +1,4 @@
-# CN6 entries: 3429 (atomic import via CN6_tmp)
+# CN6 entries: 3425 (atomic import via CN6_tmp)
 /ipv6 firewall address-list remove [find where list="CN6_tmp"]
 /ipv6 firewall address-list
 add list="CN6_tmp" address=2001:250::/30
@@ -31,6 +31,7 @@ add list="CN6_tmp" address=2001:dc7:4000::/34
 add list="CN6_tmp" address=2001:dc7:8000::/33
 add list="CN6_tmp" address=2001:dd8:1::/48
 add list="CN6_tmp" address=2001:dd9::/48
+add list="CN6_tmp" address=2001:df1:2b40::/48
 add list="CN6_tmp" address=2001:df5:7800::/48
 add list="CN6_tmp" address=2001:4510:400::/40
 add list="CN6_tmp" address=2001:4510:1480::/41
@@ -743,13 +744,7 @@ add list="CN6_tmp" address=2401:f300::/32
 add list="CN6_tmp" address=2401:f320::/32
 add list="CN6_tmp" address=2401:f3e0::/32
 add list="CN6_tmp" address=2401:f7c0::/32
-add list="CN6_tmp" address=2401:f860::/46
-add list="CN6_tmp" address=2401:f860:4::/47
-add list="CN6_tmp" address=2401:f860:6::/48
-add list="CN6_tmp" address=2401:f860:8::/45
-add list="CN6_tmp" address=2401:f860:10::/44
-add list="CN6_tmp" address=2401:f860:20::/43
-add list="CN6_tmp" address=2401:f860:40::/42
+add list="CN6_tmp" address=2401:f860::/41
 add list="CN6_tmp" address=2401:f860:80::/45
 add list="CN6_tmp" address=2401:f860:89::/48
 add list="CN6_tmp" address=2401:f860:8a::/47
@@ -3295,6 +3290,7 @@ add list="CN6_tmp" address=2a0a:d685:1e8::/45
 add list="CN6_tmp" address=2a0a:d685:1f0::/45
 add list="CN6_tmp" address=2a0a:d685:1f8::/47
 add list="CN6_tmp" address=2a0a:d685:1fa::/48
+add list="CN6_tmp" address=2a0a:d685:1fc::/48
 add list="CN6_tmp" address=2a0a:d685:202::/47
 add list="CN6_tmp" address=2a0a:d685:204::/46
 add list="CN6_tmp" address=2a0a:d685:208::/45
@@ -3430,4 +3426,4 @@ add list="CN6_tmp" address=2c0f:f7a8:8150::/48
 add list="CN6_tmp" address=2c0f:f7a8:815f::/48
 add list="CN6_tmp" address=2c0f:f7a8:8211::/48
 add list="CN6_tmp" address=2c0f:f7a8:9041::/48
-{ :local actual [:len [/ipv6 firewall address-list find where list="CN6_tmp"]]; :if ($actual != 3429) do={ :error "CN6 count mismatch: expected 3429 got $actual, old list kept" }; /ipv6 firewall address-list remove [find where list="CN6"]; /ipv6 firewall address-list set [find where list="CN6_tmp"] list="CN6"; }
+{ :local actual [:len [/ipv6 firewall address-list find where list="CN6_tmp"]]; :if ($actual != 3425) do={ :error "CN6 count mismatch: expected 3425 got $actual, old list kept" }; /ipv6 firewall address-list remove [find where list="CN6"]; /ipv6 firewall address-list set [find where list="CN6_tmp"] list="CN6"; }

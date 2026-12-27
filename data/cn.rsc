@@ -1,4 +1,4 @@
-# CN entries: 6194 (atomic import via CN_tmp)
+# CN entries: 6195 (atomic import via CN_tmp)
 /ip firewall address-list remove [find where list="CN_tmp"]
 /ip firewall address-list
 add list="CN_tmp" address=1.0.1.0/24
@@ -1299,6 +1299,7 @@ add list="CN_tmp" address=103.28.204.0/22
 add list="CN_tmp" address=103.28.212.0/22
 add list="CN_tmp" address=103.29.16.0/22
 add list="CN_tmp" address=103.29.24.0/23
+add list="CN_tmp" address=103.29.29.0/24
 add list="CN_tmp" address=103.29.128.0/21
 add list="CN_tmp" address=103.29.136.0/22
 add list="CN_tmp" address=103.29.236.0/23
@@ -2368,7 +2369,6 @@ add list="CN_tmp" address=103.177.136.0/24
 add list="CN_tmp" address=103.177.162.0/23
 add list="CN_tmp" address=103.178.240.0/23
 add list="CN_tmp" address=103.179.76.0/22
-add list="CN_tmp" address=103.180.108.0/24
 add list="CN_tmp" address=103.180.226.0/23
 add list="CN_tmp" address=103.181.165.0/24
 add list="CN_tmp" address=103.181.234.0/23
@@ -4249,6 +4249,7 @@ add list="CN_tmp" address=164.52.75.0/24
 add list="CN_tmp" address=164.52.78.0/24
 add list="CN_tmp" address=164.52.85.0/24
 add list="CN_tmp" address=164.52.99.0/24
+add list="CN_tmp" address=165.99.4.0/24
 add list="CN_tmp" address=165.101.4.0/23
 add list="CN_tmp" address=165.101.66.0/23
 add list="CN_tmp" address=165.101.70.0/24
@@ -6195,4 +6196,4 @@ add list="CN_tmp" address=223.254.192.0/18
 add list="CN_tmp" address=223.255.0.0/17
 add list="CN_tmp" address=223.255.236.0/22
 add list="CN_tmp" address=223.255.252.0/23
-{ :local actual [:len [/ip firewall address-list find where list="CN_tmp"]]; :if ($actual != 6194) do={ :error "CN count mismatch: expected 6194 got $actual, old list kept" }; /ip firewall address-list remove [find where list="CN"]; /ip firewall address-list set [find where list="CN_tmp"] list="CN"; }
+{ :local actual [:len [/ip firewall address-list find where list="CN_tmp"]]; :if ($actual != 6195) do={ :error "CN count mismatch: expected 6195 got $actual, old list kept" }; /ip firewall address-list remove [find where list="CN"]; /ip firewall address-list set [find where list="CN_tmp"] list="CN"; }

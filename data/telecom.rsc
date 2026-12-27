@@ -1,4 +1,4 @@
-# China_Telecom entries: 2579 (atomic import via China_Telecom_tmp)
+# China_Telecom entries: 2578 (atomic import via China_Telecom_tmp)
 /ip firewall address-list remove [find where list="China_Telecom_tmp"]
 /ip firewall address-list
 add list="China_Telecom_tmp" address=1.12.14.0/23
@@ -188,12 +188,11 @@ add list="China_Telecom_tmp" address=43.247.100.0/22
 add list="China_Telecom_tmp" address=43.247.176.0/20
 add list="China_Telecom_tmp" address=43.247.244.0/22
 add list="China_Telecom_tmp" address=43.248.76.0/22
-add list="China_Telecom_tmp" address=43.248.96.0/24
+add list="China_Telecom_tmp" address=43.248.96.0/23
 add list="China_Telecom_tmp" address=43.248.99.0/24
 add list="China_Telecom_tmp" address=43.248.100.0/24
 add list="China_Telecom_tmp" address=43.248.102.0/23
-add list="China_Telecom_tmp" address=43.248.116.0/24
-add list="China_Telecom_tmp" address=43.248.118.0/23
+add list="China_Telecom_tmp" address=43.248.116.0/22
 add list="China_Telecom_tmp" address=43.248.128.0/23
 add list="China_Telecom_tmp" address=43.248.131.0/24
 add list="China_Telecom_tmp" address=43.248.133.0/24
@@ -2580,4 +2579,4 @@ add list="China_Telecom_tmp" address=223.251.0.0/17
 add list="China_Telecom_tmp" address=223.251.128.0/18
 add list="China_Telecom_tmp" address=223.255.236.0/22
 add list="China_Telecom_tmp" address=223.255.252.0/23
-{ :local actual [:len [/ip firewall address-list find where list="China_Telecom_tmp"]]; :if ($actual != 2579) do={ :error "China_Telecom count mismatch: expected 2579 got $actual, old list kept" }; /ip firewall address-list remove [find where list="China_Telecom"]; /ip firewall address-list set [find where list="China_Telecom_tmp"] list="China_Telecom"; }
+{ :local actual [:len [/ip firewall address-list find where list="China_Telecom_tmp"]]; :if ($actual != 2578) do={ :error "China_Telecom count mismatch: expected 2578 got $actual, old list kept" }; /ip firewall address-list remove [find where list="China_Telecom"]; /ip firewall address-list set [find where list="China_Telecom_tmp"] list="China_Telecom"; }
