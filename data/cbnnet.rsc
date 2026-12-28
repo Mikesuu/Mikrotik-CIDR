@@ -1,8 +1,9 @@
-# CBNNET entries: 132 (atomic import via CBNNET_tmp)
+# CBNNET entries: 146 (atomic import via CBNNET_tmp)
 /ip firewall address-list remove [find where list="CBNNET_tmp"]
 /ip firewall address-list
 add list="CBNNET_tmp" address=1.88.0.0/14
 add list="CBNNET_tmp" address=27.144.0.0/16
+add list="CBNNET_tmp" address=36.36.0.0/16
 add list="CBNNET_tmp" address=36.255.116.0/22
 add list="CBNNET_tmp" address=43.225.76.0/22
 add list="CBNNET_tmp" address=43.240.133.0/24
@@ -23,6 +24,7 @@ add list="CBNNET_tmp" address=61.87.192.0/18
 add list="CBNNET_tmp" address=101.240.0.0/14
 add list="CBNNET_tmp" address=103.1.20.0/22
 add list="CBNNET_tmp" address=103.1.168.0/22
+add list="CBNNET_tmp" address=103.12.184.0/22
 add list="CBNNET_tmp" address=103.17.228.0/22
 add list="CBNNET_tmp" address=103.27.24.0/22
 add list="CBNNET_tmp" address=103.89.184.0/21
@@ -49,8 +51,12 @@ add list="CBNNET_tmp" address=103.238.52.0/22
 add list="CBNNET_tmp" address=111.31.196.0/24
 add list="CBNNET_tmp" address=111.31.239.0/24
 add list="CBNNET_tmp" address=111.212.0.0/14
+add list="CBNNET_tmp" address=111.221.128.0/17
+add list="CBNNET_tmp" address=111.222.0.0/16
 add list="CBNNET_tmp" address=113.214.0.0/15
 add list="CBNNET_tmp" address=114.60.0.0/14
+add list="CBNNET_tmp" address=115.44.0.0/15
+add list="CBNNET_tmp" address=116.76.0.0/15
 add list="CBNNET_tmp" address=116.199.0.0/18
 add list="CBNNET_tmp" address=117.59.0.0/16
 add list="CBNNET_tmp" address=117.124.98.0/24
@@ -101,6 +107,7 @@ add list="CBNNET_tmp" address=125.210.0.0/16
 add list="CBNNET_tmp" address=139.148.0.0/16
 add list="CBNNET_tmp" address=180.77.0.0/16
 add list="CBNNET_tmp" address=180.78.0.0/15
+add list="CBNNET_tmp" address=180.200.252.0/22
 add list="CBNNET_tmp" address=182.51.0.0/16
 add list="CBNNET_tmp" address=182.80.0.0/14
 add list="CBNNET_tmp" address=202.41.152.0/21
@@ -108,6 +115,7 @@ add list="CBNNET_tmp" address=202.143.100.0/22
 add list="CBNNET_tmp" address=202.150.16.0/20
 add list="CBNNET_tmp" address=202.158.160.0/19
 add list="CBNNET_tmp" address=202.168.160.0/19
+add list="CBNNET_tmp" address=203.88.32.0/19
 add list="CBNNET_tmp" address=203.132.32.0/19
 add list="CBNNET_tmp" address=203.152.64.0/19
 add list="CBNNET_tmp" address=210.87.128.0/18
@@ -117,6 +125,7 @@ add list="CBNNET_tmp" address=211.144.64.0/19
 add list="CBNNET_tmp" address=211.146.0.0/19
 add list="CBNNET_tmp" address=211.146.32.0/21
 add list="CBNNET_tmp" address=211.148.160.0/19
+add list="CBNNET_tmp" address=211.148.192.0/19
 add list="CBNNET_tmp" address=211.154.64.0/19
 add list="CBNNET_tmp" address=211.154.176.0/20
 add list="CBNNET_tmp" address=211.156.128.0/19
@@ -126,11 +135,16 @@ add list="CBNNET_tmp" address=218.242.0.0/16
 add list="CBNNET_tmp" address=218.244.0.0/19
 add list="CBNNET_tmp" address=218.246.96.0/19
 add list="CBNNET_tmp" address=219.82.0.0/16
+add list="CBNNET_tmp" address=219.232.160.0/19
 add list="CBNNET_tmp" address=219.233.0.0/16
+add list="CBNNET_tmp" address=219.234.96.0/19
 add list="CBNNET_tmp" address=219.236.0.0/15
 add list="CBNNET_tmp" address=220.232.64.0/18
 add list="CBNNET_tmp" address=220.234.0.0/16
 add list="CBNNET_tmp" address=221.129.0.0/16
 add list="CBNNET_tmp" address=221.137.0.0/16
+add list="CBNNET_tmp" address=222.125.0.0/16
+add list="CBNNET_tmp" address=222.248.0.0/16
+add list="CBNNET_tmp" address=223.212.0.0/15
 add list="CBNNET_tmp" address=223.248.0.0/14
-{ :local actual [:len [/ip firewall address-list find where list="CBNNET_tmp"]]; :if ($actual != 132) do={ :error "CBNNET count mismatch: expected 132 got $actual, old list kept" }; /ip firewall address-list remove [find where list="CBNNET"]; /ip firewall address-list set [find where list="CBNNET_tmp"] list="CBNNET"; }
+{ :local actual [:len [/ip firewall address-list find where list="CBNNET_tmp"]]; :if ($actual != 146) do={ :error "CBNNET count mismatch: expected 146 got $actual, old list kept" }; /ip firewall address-list remove [find where list="CBNNET"]; /ip firewall address-list set [find where list="CBNNET_tmp"] list="CBNNET"; }

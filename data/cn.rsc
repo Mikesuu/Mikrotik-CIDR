@@ -1,4 +1,4 @@
-# CN entries: 6195 (atomic import via CN_tmp)
+# CN entries: 6191 (atomic import via CN_tmp)
 /ip firewall address-list remove [find where list="CN_tmp"]
 /ip firewall address-list
 add list="CN_tmp" address=1.0.1.0/24
@@ -1077,17 +1077,13 @@ add list="CN_tmp" address=101.192.168.0/21
 add list="CN_tmp" address=101.192.176.0/20
 add list="CN_tmp" address=101.192.192.0/19
 add list="CN_tmp" address=101.193.0.0/18
-add list="CN_tmp" address=101.193.72.0/21
+add list="CN_tmp" address=101.193.64.0/20
 add list="CN_tmp" address=101.193.80.0/22
 add list="CN_tmp" address=101.193.100.0/22
 add list="CN_tmp" address=101.193.108.0/22
 add list="CN_tmp" address=101.193.112.0/22
 add list="CN_tmp" address=101.193.120.0/21
-add list="CN_tmp" address=101.193.132.0/22
-add list="CN_tmp" address=101.193.164.0/22
-add list="CN_tmp" address=101.193.168.0/21
-add list="CN_tmp" address=101.193.176.0/20
-add list="CN_tmp" address=101.193.192.0/19
+add list="CN_tmp" address=101.193.128.0/17
 add list="CN_tmp" address=101.194.0.0/15
 add list="CN_tmp" address=101.196.0.0/14
 add list="CN_tmp" address=101.200.0.0/15
@@ -6196,4 +6192,4 @@ add list="CN_tmp" address=223.254.192.0/18
 add list="CN_tmp" address=223.255.0.0/17
 add list="CN_tmp" address=223.255.236.0/22
 add list="CN_tmp" address=223.255.252.0/23
-{ :local actual [:len [/ip firewall address-list find where list="CN_tmp"]]; :if ($actual != 6195) do={ :error "CN count mismatch: expected 6195 got $actual, old list kept" }; /ip firewall address-list remove [find where list="CN"]; /ip firewall address-list set [find where list="CN_tmp"] list="CN"; }
+{ :local actual [:len [/ip firewall address-list find where list="CN_tmp"]]; :if ($actual != 6191) do={ :error "CN count mismatch: expected 6191 got $actual, old list kept" }; /ip firewall address-list remove [find where list="CN"]; /ip firewall address-list set [find where list="CN_tmp"] list="CN"; }
