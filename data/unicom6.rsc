@@ -1,4 +1,4 @@
-# China_Unicom6 entries: 719 (atomic import via China_Unicom6_tmp)
+# China_Unicom6 entries: 721 (atomic import via China_Unicom6_tmp)
 /ipv6 firewall address-list remove [find where list="China_Unicom6_tmp"]
 /ipv6 firewall address-list
 add list="China_Unicom6_tmp" address=2001:dc7:a::/47
@@ -13,6 +13,7 @@ add list="China_Unicom6_tmp" address=2400:6600::/48
 add list="China_Unicom6_tmp" address=2400:73e0::/32
 add list="China_Unicom6_tmp" address=2400:79c0:1604::/47
 add list="China_Unicom6_tmp" address=2400:89c0:1013::/48
+add list="China_Unicom6_tmp" address=2400:95e0::/48
 add list="China_Unicom6_tmp" address=2400:a860:2::/48
 add list="China_Unicom6_tmp" address=2400:b700::/48
 add list="China_Unicom6_tmp" address=2400:cb80:e2e::/47
@@ -669,6 +670,7 @@ add list="China_Unicom6_tmp" address=2408:8a00:c000::/36
 add list="China_Unicom6_tmp" address=2408:8a00:d000::/37
 add list="China_Unicom6_tmp" address=2408:8a00:e000::/35
 add list="China_Unicom6_tmp" address=2408:8a01::/36
+add list="China_Unicom6_tmp" address=2408:8a01:a0ff::/48
 add list="China_Unicom6_tmp" address=2408:8a02:b110::/44
 add list="China_Unicom6_tmp" address=2408:8a02:b120::/44
 add list="China_Unicom6_tmp" address=2408:8a03:ef00::/40
@@ -720,4 +722,4 @@ add list="China_Unicom6_tmp" address=240a:2001:1a00::/39
 add list="China_Unicom6_tmp" address=240a:2001:1c00::/38
 add list="China_Unicom6_tmp" address=240a:c0c0::/32
 add list="China_Unicom6_tmp" address=240c:409f:4::/46
-{ :local actual [:len [/ipv6 firewall address-list find where list="China_Unicom6_tmp"]]; :if ($actual != 719) do={ :error "China_Unicom6 count mismatch: expected 719 got $actual, old list kept" }; /ipv6 firewall address-list remove [find where list="China_Unicom6"]; /ipv6 firewall address-list set [find where list="China_Unicom6_tmp"] list="China_Unicom6"; }
+{ :local actual [:len [/ipv6 firewall address-list find where list="China_Unicom6_tmp"]]; :if ($actual != 721) do={ :error "China_Unicom6 count mismatch: expected 721 got $actual, old list kept" }; /ipv6 firewall address-list remove [find where list="China_Unicom6"]; /ipv6 firewall address-list set [find where list="China_Unicom6_tmp"] list="China_Unicom6"; }

@@ -1,4 +1,4 @@
-# CN entries: 6191 (atomic import via CN_tmp)
+# CN entries: 6199 (atomic import via CN_tmp)
 /ip firewall address-list remove [find where list="CN_tmp"]
 /ip firewall address-list
 add list="CN_tmp" address=1.0.1.0/24
@@ -1083,7 +1083,17 @@ add list="CN_tmp" address=101.193.100.0/22
 add list="CN_tmp" address=101.193.108.0/22
 add list="CN_tmp" address=101.193.112.0/22
 add list="CN_tmp" address=101.193.120.0/21
-add list="CN_tmp" address=101.193.128.0/17
+add list="CN_tmp" address=101.193.128.0/23
+add list="CN_tmp" address=101.193.132.0/22
+add list="CN_tmp" address=101.193.164.0/22
+add list="CN_tmp" address=101.193.168.0/21
+add list="CN_tmp" address=101.193.176.0/20
+add list="CN_tmp" address=101.193.192.0/19
+add list="CN_tmp" address=101.193.228.0/22
+add list="CN_tmp" address=101.193.232.0/21
+add list="CN_tmp" address=101.193.240.0/21
+add list="CN_tmp" address=101.193.248.0/22
+add list="CN_tmp" address=101.193.254.0/23
 add list="CN_tmp" address=101.194.0.0/15
 add list="CN_tmp" address=101.196.0.0/14
 add list="CN_tmp" address=101.200.0.0/15
@@ -1320,7 +1330,7 @@ add list="CN_tmp" address=103.35.0.0/19
 add list="CN_tmp" address=103.35.32.0/20
 add list="CN_tmp" address=103.35.48.0/22
 add list="CN_tmp" address=103.35.104.0/22
-add list="CN_tmp" address=103.35.117.0/24
+add list="CN_tmp" address=103.35.116.0/23
 add list="CN_tmp" address=103.35.119.0/24
 add list="CN_tmp" address=103.35.180.0/22
 add list="CN_tmp" address=103.35.220.0/22
@@ -3472,6 +3482,7 @@ add list="CN_tmp" address=119.27.64.0/18
 add list="CN_tmp" address=119.27.128.0/18
 add list="CN_tmp" address=119.27.212.0/22
 add list="CN_tmp" address=119.27.216.0/21
+add list="CN_tmp" address=119.27.240.0/20
 add list="CN_tmp" address=119.28.28.0/24
 add list="CN_tmp" address=119.28.164.0/23
 add list="CN_tmp" address=119.28.240.0/20
@@ -3783,19 +3794,15 @@ add list="CN_tmp" address=123.254.96.0/21
 add list="CN_tmp" address=124.6.64.0/18
 add list="CN_tmp" address=124.14.0.0/15
 add list="CN_tmp" address=124.16.0.0/15
+add list="CN_tmp" address=124.20.0.0/19
 add list="CN_tmp" address=124.20.48.0/20
-add list="CN_tmp" address=124.20.64.0/19
-add list="CN_tmp" address=124.20.96.0/20
+add list="CN_tmp" address=124.20.64.0/18
 add list="CN_tmp" address=124.20.128.0/18
 add list="CN_tmp" address=124.20.192.0/20
-add list="CN_tmp" address=124.20.240.0/20
+add list="CN_tmp" address=124.20.224.0/19
 add list="CN_tmp" address=124.21.32.0/19
-add list="CN_tmp" address=124.21.80.0/20
-add list="CN_tmp" address=124.21.96.0/19
-add list="CN_tmp" address=124.21.144.0/20
-add list="CN_tmp" address=124.21.160.0/19
-add list="CN_tmp" address=124.21.208.0/20
-add list="CN_tmp" address=124.21.224.0/19
+add list="CN_tmp" address=124.21.64.0/18
+add list="CN_tmp" address=124.21.128.0/17
 add list="CN_tmp" address=124.22.0.0/15
 add list="CN_tmp" address=124.28.192.0/18
 add list="CN_tmp" address=124.29.0.0/17
@@ -5719,6 +5726,7 @@ add list="CN_tmp" address=203.76.168.0/22
 add list="CN_tmp" address=203.76.208.0/21
 add list="CN_tmp" address=203.76.216.0/22
 add list="CN_tmp" address=203.76.240.0/22
+add list="CN_tmp" address=203.76.247.0/24
 add list="CN_tmp" address=203.77.180.0/22
 add list="CN_tmp" address=203.78.48.0/20
 add list="CN_tmp" address=203.78.156.0/22
@@ -6192,4 +6200,4 @@ add list="CN_tmp" address=223.254.192.0/18
 add list="CN_tmp" address=223.255.0.0/17
 add list="CN_tmp" address=223.255.236.0/22
 add list="CN_tmp" address=223.255.252.0/23
-{ :local actual [:len [/ip firewall address-list find where list="CN_tmp"]]; :if ($actual != 6191) do={ :error "CN count mismatch: expected 6191 got $actual, old list kept" }; /ip firewall address-list remove [find where list="CN"]; /ip firewall address-list set [find where list="CN_tmp"] list="CN"; }
+{ :local actual [:len [/ip firewall address-list find where list="CN_tmp"]]; :if ($actual != 6199) do={ :error "CN count mismatch: expected 6199 got $actual, old list kept" }; /ip firewall address-list remove [find where list="CN"]; /ip firewall address-list set [find where list="CN_tmp"] list="CN"; }
