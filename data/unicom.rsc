@@ -1,4 +1,4 @@
-# China_Unicom entries: 1829 (atomic import via China_Unicom_tmp)
+# China_Unicom entries: 1828 (atomic import via China_Unicom_tmp)
 /ip firewall address-list remove [find where list="China_Unicom_tmp"]
 /ip firewall address-list
 add list="China_Unicom_tmp" address=1.1.8.0/24
@@ -921,7 +921,6 @@ add list="China_Unicom_tmp" address=120.132.32.0/19
 add list="China_Unicom_tmp" address=120.132.64.0/19
 add list="China_Unicom_tmp" address=120.132.117.0/24
 add list="China_Unicom_tmp" address=120.132.118.0/23
-add list="China_Unicom_tmp" address=120.132.132.0/24
 add list="China_Unicom_tmp" address=120.132.146.0/24
 add list="China_Unicom_tmp" address=120.132.177.0/24
 add list="China_Unicom_tmp" address=120.132.224.0/24
@@ -1830,4 +1829,4 @@ add list="China_Unicom_tmp" address=223.203.100.0/24
 add list="China_Unicom_tmp" address=223.212.0.0/15
 add list="China_Unicom_tmp" address=223.223.180.0/22
 add list="China_Unicom_tmp" address=223.251.192.0/18
-{ :local actual [:len [/ip firewall address-list find where list="China_Unicom_tmp"]]; :if ($actual != 1829) do={ :error "China_Unicom count mismatch: expected 1829 got $actual, old list kept" }; /ip firewall address-list remove [find where list="China_Unicom"]; /ip firewall address-list set [find where list="China_Unicom_tmp"] list="China_Unicom"; }
+{ :local actual [:len [/ip firewall address-list find where list="China_Unicom_tmp"]]; :if ($actual != 1828) do={ :error "China_Unicom count mismatch: expected 1828 got $actual, old list kept" }; /ip firewall address-list remove [find where list="China_Unicom"]; /ip firewall address-list set [find where list="China_Unicom_tmp"] list="China_Unicom"; }

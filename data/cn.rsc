@@ -1,4 +1,4 @@
-# CN entries: 6199 (atomic import via CN_tmp)
+# CN entries: 6193 (atomic import via CN_tmp)
 /ip firewall address-list remove [find where list="CN_tmp"]
 /ip firewall address-list
 add list="CN_tmp" address=1.0.1.0/24
@@ -1089,10 +1089,6 @@ add list="CN_tmp" address=101.193.164.0/22
 add list="CN_tmp" address=101.193.168.0/21
 add list="CN_tmp" address=101.193.176.0/20
 add list="CN_tmp" address=101.193.192.0/19
-add list="CN_tmp" address=101.193.228.0/22
-add list="CN_tmp" address=101.193.232.0/21
-add list="CN_tmp" address=101.193.240.0/21
-add list="CN_tmp" address=101.193.248.0/22
 add list="CN_tmp" address=101.193.254.0/23
 add list="CN_tmp" address=101.194.0.0/15
 add list="CN_tmp" address=101.196.0.0/14
@@ -1305,7 +1301,6 @@ add list="CN_tmp" address=103.28.204.0/22
 add list="CN_tmp" address=103.28.212.0/22
 add list="CN_tmp" address=103.29.16.0/22
 add list="CN_tmp" address=103.29.24.0/23
-add list="CN_tmp" address=103.29.29.0/24
 add list="CN_tmp" address=103.29.128.0/21
 add list="CN_tmp" address=103.29.136.0/22
 add list="CN_tmp" address=103.29.236.0/23
@@ -2177,7 +2172,7 @@ add list="CN_tmp" address=103.138.248.0/23
 add list="CN_tmp" address=103.139.22.0/23
 add list="CN_tmp" address=103.139.92.0/23
 add list="CN_tmp" address=103.139.134.0/23
-add list="CN_tmp" address=103.139.137.0/24
+add list="CN_tmp" address=103.139.136.0/23
 add list="CN_tmp" address=103.139.172.0/23
 add list="CN_tmp" address=103.139.204.0/23
 add list="CN_tmp" address=103.139.212.0/23
@@ -4252,7 +4247,6 @@ add list="CN_tmp" address=164.52.75.0/24
 add list="CN_tmp" address=164.52.78.0/24
 add list="CN_tmp" address=164.52.85.0/24
 add list="CN_tmp" address=164.52.99.0/24
-add list="CN_tmp" address=165.99.4.0/24
 add list="CN_tmp" address=165.101.4.0/23
 add list="CN_tmp" address=165.101.66.0/23
 add list="CN_tmp" address=165.101.70.0/24
@@ -6200,4 +6194,4 @@ add list="CN_tmp" address=223.254.192.0/18
 add list="CN_tmp" address=223.255.0.0/17
 add list="CN_tmp" address=223.255.236.0/22
 add list="CN_tmp" address=223.255.252.0/23
-{ :local actual [:len [/ip firewall address-list find where list="CN_tmp"]]; :if ($actual != 6199) do={ :error "CN count mismatch: expected 6199 got $actual, old list kept" }; /ip firewall address-list remove [find where list="CN"]; /ip firewall address-list set [find where list="CN_tmp"] list="CN"; }
+{ :local actual [:len [/ip firewall address-list find where list="CN_tmp"]]; :if ($actual != 6193) do={ :error "CN count mismatch: expected 6193 got $actual, old list kept" }; /ip firewall address-list remove [find where list="CN"]; /ip firewall address-list set [find where list="CN_tmp"] list="CN"; }

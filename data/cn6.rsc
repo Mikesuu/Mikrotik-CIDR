@@ -1,4 +1,4 @@
-# CN6 entries: 3431 (atomic import via CN6_tmp)
+# CN6 entries: 3433 (atomic import via CN6_tmp)
 /ipv6 firewall address-list remove [find where list="CN6_tmp"]
 /ipv6 firewall address-list
 add list="CN6_tmp" address=2001:250::/30
@@ -31,7 +31,6 @@ add list="CN6_tmp" address=2001:dc7:4000::/34
 add list="CN6_tmp" address=2001:dc7:8000::/33
 add list="CN6_tmp" address=2001:dd8:1::/48
 add list="CN6_tmp" address=2001:dd9::/48
-add list="CN6_tmp" address=2001:df1:2b40::/48
 add list="CN6_tmp" address=2001:df5:7800::/48
 add list="CN6_tmp" address=2001:4510:400::/40
 add list="CN6_tmp" address=2001:4510:1480::/41
@@ -905,6 +904,7 @@ add list="CN6_tmp" address=2402:5f20::/32
 add list="CN6_tmp" address=2402:5f40::/32
 add list="CN6_tmp" address=2402:6060::/32
 add list="CN6_tmp" address=2402:6280::/32
+add list="CN6_tmp" address=2402:62c0::/32
 add list="CN6_tmp" address=2402:6320::/32
 add list="CN6_tmp" address=2402:64c0::/32
 add list="CN6_tmp" address=2402:66c0::/32
@@ -1243,6 +1243,7 @@ add list="CN6_tmp" address=2403:6380:33::/48
 add list="CN6_tmp" address=2403:6380:37::/48
 add list="CN6_tmp" address=2403:6380:38::/45
 add list="CN6_tmp" address=2403:6380:41::/48
+add list="CN6_tmp" address=2403:6380:43::/48
 add list="CN6_tmp" address=2403:6380:44::/46
 add list="CN6_tmp" address=2403:6380:48::/45
 add list="CN6_tmp" address=2403:6380:50::/44
@@ -2248,6 +2249,7 @@ add list="CN6_tmp" address=2406:840:96c0::/42
 add list="CN6_tmp" address=2406:840:9820::/43
 add list="CN6_tmp" address=2406:840:9850::/44
 add list="CN6_tmp" address=2406:840:9860::/47
+add list="CN6_tmp" address=2406:840:9862::/48
 add list="CN6_tmp" address=2406:840:9865::/48
 add list="CN6_tmp" address=2406:840:9866::/47
 add list="CN6_tmp" address=2406:840:9868::/45
@@ -2374,7 +2376,7 @@ add list="CN6_tmp" address=2406:840:e860::/43
 add list="CN6_tmp" address=2406:840:e880::/41
 add list="CN6_tmp" address=2406:840:e900::/40
 add list="CN6_tmp" address=2406:840:ea00::/40
-add list="CN6_tmp" address=2406:840:eb06::/48
+add list="CN6_tmp" address=2406:840:eb06::/47
 add list="CN6_tmp" address=2406:840:eb09::/48
 add list="CN6_tmp" address=2406:840:eb0a::/48
 add list="CN6_tmp" address=2406:840:eb0c::/47
@@ -3432,4 +3434,4 @@ add list="CN6_tmp" address=2c0f:f7a8:8150::/48
 add list="CN6_tmp" address=2c0f:f7a8:815f::/48
 add list="CN6_tmp" address=2c0f:f7a8:8211::/48
 add list="CN6_tmp" address=2c0f:f7a8:9041::/48
-{ :local actual [:len [/ipv6 firewall address-list find where list="CN6_tmp"]]; :if ($actual != 3431) do={ :error "CN6 count mismatch: expected 3431 got $actual, old list kept" }; /ipv6 firewall address-list remove [find where list="CN6"]; /ipv6 firewall address-list set [find where list="CN6_tmp"] list="CN6"; }
+{ :local actual [:len [/ipv6 firewall address-list find where list="CN6_tmp"]]; :if ($actual != 3433) do={ :error "CN6 count mismatch: expected 3433 got $actual, old list kept" }; /ipv6 firewall address-list remove [find where list="CN6"]; /ipv6 firewall address-list set [find where list="CN6_tmp"] list="CN6"; }
