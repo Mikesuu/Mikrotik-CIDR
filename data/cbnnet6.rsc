@@ -1,11 +1,10 @@
-# CBNNET6 entries: 60 (atomic import via CBNNET6_tmp)
+# CBNNET6 entries: 59 (atomic import via CBNNET6_tmp)
 /ipv6 firewall address-list remove [find where list="CBNNET6_tmp"]
 /ipv6 firewall address-list
 add list="CBNNET6_tmp" address=2400:6600::/32
 add list="CBNNET6_tmp" address=2400:7100::/32
 add list="CBNNET6_tmp" address=2400:ee00::/32
 add list="CBNNET6_tmp" address=2401:800::/32
-add list="CBNNET6_tmp" address=2401:1200::/48
 add list="CBNNET6_tmp" address=2401:3880::/32
 add list="CBNNET6_tmp" address=2401:3980::/32
 add list="CBNNET6_tmp" address=2401:3a80::/32
@@ -61,4 +60,4 @@ add list="CBNNET6_tmp" address=240a:4224:e000::/44
 add list="CBNNET6_tmp" address=240a:4225:1000::/44
 add list="CBNNET6_tmp" address=240a:4225:3000::/44
 add list="CBNNET6_tmp" address=240a:4230::/31
-{ :local actual [:len [/ipv6 firewall address-list find where list="CBNNET6_tmp"]]; :if ($actual != 60) do={ :error "CBNNET6 count mismatch: expected 60 got $actual, old list kept" }; /ipv6 firewall address-list remove [find where list="CBNNET6"]; /ipv6 firewall address-list set [find where list="CBNNET6_tmp"] list="CBNNET6"; }
+{ :local actual [:len [/ipv6 firewall address-list find where list="CBNNET6_tmp"]]; :if ($actual != 59) do={ :error "CBNNET6 count mismatch: expected 59 got $actual, old list kept" }; /ipv6 firewall address-list remove [find where list="CBNNET6"]; /ipv6 firewall address-list set [find where list="CBNNET6_tmp"] list="CBNNET6"; }

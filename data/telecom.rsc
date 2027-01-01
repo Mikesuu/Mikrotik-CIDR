@@ -1,4 +1,4 @@
-# China_Telecom entries: 2574 (atomic import via China_Telecom_tmp)
+# China_Telecom entries: 2569 (atomic import via China_Telecom_tmp)
 /ip firewall address-list remove [find where list="China_Telecom_tmp"]
 /ip firewall address-list
 add list="China_Telecom_tmp" address=1.12.14.0/23
@@ -187,16 +187,10 @@ add list="China_Telecom_tmp" address=43.247.100.0/22
 add list="China_Telecom_tmp" address=43.247.176.0/20
 add list="China_Telecom_tmp" address=43.247.244.0/22
 add list="China_Telecom_tmp" address=43.248.76.0/22
-add list="China_Telecom_tmp" address=43.248.96.0/23
-add list="China_Telecom_tmp" address=43.248.99.0/24
 add list="China_Telecom_tmp" address=43.248.100.0/24
 add list="China_Telecom_tmp" address=43.248.102.0/23
-add list="China_Telecom_tmp" address=43.248.116.0/22
-add list="China_Telecom_tmp" address=43.248.128.0/23
-add list="China_Telecom_tmp" address=43.248.131.0/24
-add list="China_Telecom_tmp" address=43.248.133.0/24
-add list="China_Telecom_tmp" address=43.248.139.0/24
-add list="China_Telecom_tmp" address=43.248.140.0/23
+add list="China_Telecom_tmp" address=43.248.119.0/24
+add list="China_Telecom_tmp" address=43.248.141.0/24
 add list="China_Telecom_tmp" address=43.249.144.0/22
 add list="China_Telecom_tmp" address=43.250.32.0/22
 add list="China_Telecom_tmp" address=43.254.25.0/24
@@ -270,6 +264,7 @@ add list="China_Telecom_tmp" address=52.82.164.0/22
 add list="China_Telecom_tmp" address=52.82.184.0/23
 add list="China_Telecom_tmp" address=52.82.188.0/23
 add list="China_Telecom_tmp" address=52.82.190.0/24
+add list="China_Telecom_tmp" address=52.130.93.0/24
 add list="China_Telecom_tmp" address=54.222.46.0/23
 add list="China_Telecom_tmp" address=54.222.48.0/21
 add list="China_Telecom_tmp" address=54.222.65.0/24
@@ -2575,4 +2570,4 @@ add list="China_Telecom_tmp" address=223.251.0.0/17
 add list="China_Telecom_tmp" address=223.251.128.0/18
 add list="China_Telecom_tmp" address=223.255.236.0/22
 add list="China_Telecom_tmp" address=223.255.252.0/23
-{ :local actual [:len [/ip firewall address-list find where list="China_Telecom_tmp"]]; :if ($actual != 2574) do={ :error "China_Telecom count mismatch: expected 2574 got $actual, old list kept" }; /ip firewall address-list remove [find where list="China_Telecom"]; /ip firewall address-list set [find where list="China_Telecom_tmp"] list="China_Telecom"; }
+{ :local actual [:len [/ip firewall address-list find where list="China_Telecom_tmp"]]; :if ($actual != 2569) do={ :error "China_Telecom count mismatch: expected 2569 got $actual, old list kept" }; /ip firewall address-list remove [find where list="China_Telecom"]; /ip firewall address-list set [find where list="China_Telecom_tmp"] list="China_Telecom"; }

@@ -1,4 +1,4 @@
-# CN6 entries: 3433 (atomic import via CN6_tmp)
+# CN6 entries: 3432 (atomic import via CN6_tmp)
 /ipv6 firewall address-list remove [find where list="CN6_tmp"]
 /ipv6 firewall address-list
 add list="CN6_tmp" address=2001:250::/30
@@ -904,7 +904,6 @@ add list="CN6_tmp" address=2402:5f20::/32
 add list="CN6_tmp" address=2402:5f40::/32
 add list="CN6_tmp" address=2402:6060::/32
 add list="CN6_tmp" address=2402:6280::/32
-add list="CN6_tmp" address=2402:62c0::/32
 add list="CN6_tmp" address=2402:6320::/32
 add list="CN6_tmp" address=2402:64c0::/32
 add list="CN6_tmp" address=2402:66c0::/32
@@ -1243,7 +1242,6 @@ add list="CN6_tmp" address=2403:6380:33::/48
 add list="CN6_tmp" address=2403:6380:37::/48
 add list="CN6_tmp" address=2403:6380:38::/45
 add list="CN6_tmp" address=2403:6380:41::/48
-add list="CN6_tmp" address=2403:6380:43::/48
 add list="CN6_tmp" address=2403:6380:44::/46
 add list="CN6_tmp" address=2403:6380:48::/45
 add list="CN6_tmp" address=2403:6380:50::/44
@@ -2083,7 +2081,6 @@ add list="CN6_tmp" address=2406:840:cd0::/44
 add list="CN6_tmp" address=2406:840:ce0::/43
 add list="CN6_tmp" address=2406:840:d00::/40
 add list="CN6_tmp" address=2406:840:e00::/39
-add list="CN6_tmp" address=2406:840:1000::/48
 add list="CN6_tmp" address=2406:840:1002::/47
 add list="CN6_tmp" address=2406:840:1004::/46
 add list="CN6_tmp" address=2406:840:1008::/45
@@ -2123,7 +2120,6 @@ add list="CN6_tmp" address=2406:840:2808::/45
 add list="CN6_tmp" address=2406:840:2810::/44
 add list="CN6_tmp" address=2406:840:2820::/43
 add list="CN6_tmp" address=2406:840:2840::/42
-add list="CN6_tmp" address=2406:840:2880::/48
 add list="CN6_tmp" address=2406:840:2882::/47
 add list="CN6_tmp" address=2406:840:2884::/46
 add list="CN6_tmp" address=2406:840:2888::/45
@@ -2249,7 +2245,6 @@ add list="CN6_tmp" address=2406:840:96c0::/42
 add list="CN6_tmp" address=2406:840:9820::/43
 add list="CN6_tmp" address=2406:840:9850::/44
 add list="CN6_tmp" address=2406:840:9860::/47
-add list="CN6_tmp" address=2406:840:9862::/48
 add list="CN6_tmp" address=2406:840:9865::/48
 add list="CN6_tmp" address=2406:840:9866::/47
 add list="CN6_tmp" address=2406:840:9868::/45
@@ -2376,7 +2371,7 @@ add list="CN6_tmp" address=2406:840:e860::/43
 add list="CN6_tmp" address=2406:840:e880::/41
 add list="CN6_tmp" address=2406:840:e900::/40
 add list="CN6_tmp" address=2406:840:ea00::/40
-add list="CN6_tmp" address=2406:840:eb06::/47
+add list="CN6_tmp" address=2406:840:eb06::/48
 add list="CN6_tmp" address=2406:840:eb09::/48
 add list="CN6_tmp" address=2406:840:eb0a::/48
 add list="CN6_tmp" address=2406:840:eb0c::/47
@@ -2590,7 +2585,11 @@ add list="CN6_tmp" address=2406:840:fe24::/47
 add list="CN6_tmp" address=2406:840:fe26::/48
 add list="CN6_tmp" address=2406:840:fe28::/45
 add list="CN6_tmp" address=2406:840:fe30::/44
-add list="CN6_tmp" address=2406:840:fe40::/42
+add list="CN6_tmp" address=2406:840:fe40::/44
+add list="CN6_tmp" address=2406:840:fe52::/47
+add list="CN6_tmp" address=2406:840:fe54::/46
+add list="CN6_tmp" address=2406:840:fe58::/45
+add list="CN6_tmp" address=2406:840:fe60::/43
 add list="CN6_tmp" address=2406:840:fe80::/44
 add list="CN6_tmp" address=2406:840:fe95::/48
 add list="CN6_tmp" address=2406:840:fe9c::/48
@@ -3434,4 +3433,4 @@ add list="CN6_tmp" address=2c0f:f7a8:8150::/48
 add list="CN6_tmp" address=2c0f:f7a8:815f::/48
 add list="CN6_tmp" address=2c0f:f7a8:8211::/48
 add list="CN6_tmp" address=2c0f:f7a8:9041::/48
-{ :local actual [:len [/ipv6 firewall address-list find where list="CN6_tmp"]]; :if ($actual != 3433) do={ :error "CN6 count mismatch: expected 3433 got $actual, old list kept" }; /ipv6 firewall address-list remove [find where list="CN6"]; /ipv6 firewall address-list set [find where list="CN6_tmp"] list="CN6"; }
+{ :local actual [:len [/ipv6 firewall address-list find where list="CN6_tmp"]]; :if ($actual != 3432) do={ :error "CN6 count mismatch: expected 3432 got $actual, old list kept" }; /ipv6 firewall address-list remove [find where list="CN6"]; /ipv6 firewall address-list set [find where list="CN6_tmp"] list="CN6"; }

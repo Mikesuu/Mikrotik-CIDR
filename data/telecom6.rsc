@@ -1,4 +1,4 @@
-# China_Telecom6 entries: 429 (atomic import via China_Telecom6_tmp)
+# China_Telecom6 entries: 428 (atomic import via China_Telecom6_tmp)
 /ipv6 firewall address-list remove [find where list="China_Telecom6_tmp"]
 /ipv6 firewall address-list
 add list="China_Telecom6_tmp" address=2001:c68::/32
@@ -116,7 +116,6 @@ add list="China_Telecom6_tmp" address=2400:ee00:ffe0::/45
 add list="China_Telecom6_tmp" address=2400:ee00:ffe8::/46
 add list="China_Telecom6_tmp" address=2401:800::/32
 add list="China_Telecom6_tmp" address=2401:1160::/32
-add list="China_Telecom6_tmp" address=2401:1200::/48
 add list="China_Telecom6_tmp" address=2401:1d40::/47
 add list="China_Telecom6_tmp" address=2401:1d40:f8::/45
 add list="China_Telecom6_tmp" address=2401:1d40:100::/48
@@ -430,4 +429,4 @@ add list="China_Telecom6_tmp" address=2c0f:f7a8:8150::/48
 add list="China_Telecom6_tmp" address=2c0f:f7a8:815f::/48
 add list="China_Telecom6_tmp" address=2c0f:f7a8:8211::/48
 add list="China_Telecom6_tmp" address=2c0f:f7a8:9041::/48
-{ :local actual [:len [/ipv6 firewall address-list find where list="China_Telecom6_tmp"]]; :if ($actual != 429) do={ :error "China_Telecom6 count mismatch: expected 429 got $actual, old list kept" }; /ipv6 firewall address-list remove [find where list="China_Telecom6"]; /ipv6 firewall address-list set [find where list="China_Telecom6_tmp"] list="China_Telecom6"; }
+{ :local actual [:len [/ipv6 firewall address-list find where list="China_Telecom6_tmp"]]; :if ($actual != 428) do={ :error "China_Telecom6 count mismatch: expected 428 got $actual, old list kept" }; /ipv6 firewall address-list remove [find where list="China_Telecom6"]; /ipv6 firewall address-list set [find where list="China_Telecom6_tmp"] list="China_Telecom6"; }
